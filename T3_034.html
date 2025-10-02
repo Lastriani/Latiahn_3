@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T3_034 - Min, Max, Rata-rata</title>
+</head>
+<body>
+  <h1>T3_034 — Hitung Min, Max, Rata-rata</h1>
+
+  <!-- Form input array angka -->
+  <label for="inputArray">Masukkan angka (pisahkan dengan koma): </label>
+  <input type="text" id="inputArray" placeholder="Contoh: 10, 20, 30, 40, 50">
+  <button onclick="hitung()">Hitung</button>
+
+  <!-- Area hasil -->
+  <div id="result"></div>
+
+  <script>
+    // Fungsi hitung Min, Max, Rata-rata
+    function hitungStatistik(arr) {
+      const min = Math.min(...arr);
+      const max = Math.max(...arr);
+      const total = arr.reduce((acc, val) => acc + val, 0);
+      const rata = total / arr.length;
+      return { min, max, rata };
+    }
+
+    function hitung() {
+      const input = document.getElementById("inputArray").value;
+
+      // Validasi input kosong
+      if (!input.trim()) {
+        alert("Masukkan array angka terlebih dahulu!");
+        return;
+      }
+
+      // Ubah string menjadi array angka
+      const array = input.split(",").map(num => parseFloat(num.trim()));
+
+      // Validasi jika ada NaN
+      if (array.some(isNaN)) {
+        alert("Masukkan hanya angka yang valid, pisahkan dengan koma!");
+        return;
+      }
+
+      // Hitung hasil
+      const hasil = hitungStatistik(array);
+
+      // Tampilkan hasil
+      document.getElementById("result").innerHTML = `
+        <p>Array Angka: [${array.join(", ")}]</p>
+        <p>Nilai Minimum: ${hasil.min}</p>
+        <p>Nilai Maksimum: ${hasil.max}</p>
+        <p>Nilai Rata-rata: ${hasil.rata.toFixed(0)}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
